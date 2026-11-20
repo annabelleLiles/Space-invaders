@@ -1,19 +1,22 @@
 import javax.swing.*;
 public class Ship {
- private int x,y,dx,dy,width,height;
- private ImageIcon pic;
+protected int x,y,width,height;
+ protected ImageIcon pic;
 
 
-  public Ship(){
- x=0;
- y=0;
- dx=0;
- dy=0;
- width=0;
- height=0;
- pic= new ImageIcon();
+public Ship(){
+this(0,0,null,40,40);
  }
-
+public Ship(int x, int y, ImageIcon pic, int width, int height){
+  this.x = x;
+  this.y = y;
+  this.pic = pic;
+  this.width = width;
+  this.height = height;
+}
+public void move(){
+  x+=1;
+}
 
   public int getX() {
     return x;
@@ -32,26 +35,6 @@ public class Ship {
 
   public void setY(int y) {
     this.y = y;
-  }
-
-
-  public int getDx() {
-    return dx;
-  }
-
-
-  public void setDx(int dx) {
-    this.dx = dx;
-  }
-
-
-  public int getDy() {
-    return dy;
-  }
-
-
-  public void setDy(int dy) {
-    this.dy = dy;
   }
 
 
