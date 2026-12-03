@@ -7,6 +7,6 @@ public class PlayerShip extends Ship {
     }
     public PlayerShip(int x, int y, int w, int h)
     {
-        super(x, y, new ImageIcon("playership.png"), w, h);
+        super(x, y, new ImageIcon("playerspaceship.png"), w, h);
        
     }
