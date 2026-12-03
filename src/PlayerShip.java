@@ -1,9 +1,12 @@
-import javax.swing.*;
-public class PlayerShip extends Ship {
+import javax.swing.ImageIcon;
 
-  public PlayerShip(int x, int y, int dx, int dy, int width, int height, ImageIcon pic){
-    super(100,400, new ImageIcon("playerspaceship.png"), 40,40);
-  }
-
- 
-}
+public class PlayerShip extends Ship {  
+    public PlayerShip()
+    {
+        super();
+    }
+    public PlayerShip(int x, int y, int w, int h)
+    {
+        super(x, y, new ImageIcon("playership.png"), w, h);
+       
+    }
