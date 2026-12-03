@@ -10,7 +10,7 @@ width=200;
 height=200;
 dx=0;
   }
- 
+ WE DO NOT NEED THIS!!!!!!!!!!!!!!!!!!!!!!
  
  public player(int xV, int yV, int w, int h){
   x=xV;
