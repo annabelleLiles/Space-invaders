@@ -4,13 +4,20 @@ public class player {
  private ImageIcon pic;
 
   public player(){
- x=0;
- y=0;
- dx=0;
- dy=0;
- width=0;
- height=0;
- pic= new ImageIcon();
+x=0;
+y=0;
+width=200;
+height=200;
+dx=0;
+  }
+ 
+ 
+ public player(int xV, int yV, int w, int h){
+  x=xV;
+  y=yV;
+  width=w;
+  height=h;
+  pic= new ImageIcon("/Users/s1932257/Downloads/Space invaders/playerspaceship.png");
  }
 
   public int getX() {
