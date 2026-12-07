@@ -19,6 +19,9 @@ public class Game  extends JPanel implements Runnable, KeyListener{
 	private ArrayList <ShipMissile> playerMissiles;
 	private ArrayList <AlienMissile> alienMissiles;
 	private ImageIcon background;
+	private ImageIcon alienPic1;
+	private ImageIcon alienPic2;
+	private ImageIcon alienPic3;
 
 	
 	
@@ -33,6 +36,9 @@ public class Game  extends JPanel implements Runnable, KeyListener{
 		playerMissiles = new ArrayList<ShipMissile>();
 		alienMissiles = new ArrayList<AlienMissile>();	
 		background = new ImageIcon("Background.jpg");
+		alienPic1 = new ImageIcon("/Users/s1932257/Space-invaders/alien1.png");
+		alienPic2 = new ImageIcon("/Users/s1932257/Space-invaders/alien2.png");
+		alienPic3 = new ImageIcon("/Users/s1932257/Space-invaders/alien2.png");
 
 	}
 	
@@ -62,7 +68,7 @@ public class Game  extends JPanel implements Runnable, KeyListener{
 					g2d.drawImage(background.getImage(),0,0,getWidth(),getHeight(), this);
 					count++;
 					drawplayer(g2d);
-					getaliens(g2d);
+					getaliens1(g2d);
 					drawaliens(g2d);
 					break;
 			
@@ -105,14 +111,16 @@ public class Game  extends JPanel implements Runnable, KeyListener{
 		public void drawaliens(Graphics g2d){
 			for(AlienShip AlienShip: aliens){
 				g2d.drawImage(AlienShip.getPic().getImage(), AlienShip.getX(), AlienShip.getY(), AlienShip.getWidth(), AlienShip.getHeight(), this);
+				System.out.println("Alien drawn at: " + AlienShip.getX() + ", " + AlienShip.getY());
 			}
 		}
-		public ArrayList<AlienShip> getaliens(Graphics g2d) {
+
+		public ArrayList<AlienShip> getaliens1(Graphics g2d){
 			ArrayList<AlienShip> temp = new ArrayList<>();
 			int rows =5;
 			int baseX = 700;
 			int baseY = 10;
-			int spacingX = 250;
+			int spacingX = 50;
 			int spacingY = 50;
 			for(int i = 0; i < rows; i++) {
 				int numShips = i +1;
@@ -120,31 +128,52 @@ public class Game  extends JPanel implements Runnable, KeyListener{
 				for(int j = 0; j < numShips; j++) {
 					int x = startX + j * spacingX;
 					int y = baseY + i *spacingY;
-					temp.add(new AlienShip(x, y, 40, 40, 40, new ImageIcon("alien2.png")));
-					
+					ImageIcon alienPic;
+					if (i == 0) {
+						alienPic = alienPic1;
+					} else if (i == 1) {
+						alienPic = alienPic2;
+					} else {
+						alienPic = alienPic3;
+					}
+					temp.add(new AlienShip(x, y, 40, 40, 40, alienPic));
+				}
+			}
+			return temp;
+		}
+
+		public ArrayList<AlienShip> getaliens2(Graphics g2d) {
+			ArrayList<AlienShip> temp = new ArrayList<>();
+			int rows =4;
+			int baseX = 550;
+			int baseY = 30;
+			int spacingX = 300;
+			int spacingY = 50;
+			for(int i = 0; i < rows; i++) {
+				int numShips = i +1;
+				int startX = baseX - (numShips -1) * spacingX / 2;
+				for(int j = 0; j < numShips; j++) {
+					int x = startX + j * spacingX;
+					int y = baseY + i *spacingY;
+					ImageIcon alienPic;
+					if (i == 0) {
+						alienPic = alienPic1;
+					} else if (i == 1) {
+						alienPic = alienPic2;
+					} else {
+						alienPic = alienPic3;
+					}
+					temp.add(new AlienShip(x, y, 40, 40, 40, alienPic));
 				}
 
 			}
 			return temp;
 		}
-	public void getaliens2(Graphics g2d) {
-			if(count %200 ==0) {
-				///get screen width
-				int screenWidth = 1400;
-				/// define padding 
-				int padding = 10;
-				/// generate a random x
-				int randX = padding + (int) (Math.random() * (screenWidth - 40 - (2*padding)));
-				/// add the apple at x 
-				aliens.add(new AlienShip(randX,100,40,40, 40, new ImageIcon("alien2.png")));
-				System.err.println("spawned alien at "+ randX);
-
-			}
-		}
+	
 			public void drawaliens2(Graphics g2d){
 			for(AlienShip AlienShip: aliens){
 				g2d.drawImage(AlienShip.getPic().getImage(), AlienShip.getX(), AlienShip.getY(), AlienShip.getWidth(), AlienShip.getHeight(), this);
-				//(draw seperate image)
+				System.out.println("Alien drawn at: " + AlienShip.getX() + ", " + AlienShip.getY());
 			}
 		}
 
