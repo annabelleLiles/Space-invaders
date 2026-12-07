@@ -8,7 +8,7 @@ public class Main extends JFrame{
 	private static final int HEIGHT=800;
 	
 	public Main () {
-		super("BrickBreaker");
+		super("SpaceInvaders");
 		setSize(WIDTH, HEIGHT);
 		Game play = new Game();
 		((Component) play).setFocusable(true);

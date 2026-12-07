@@ -12,10 +12,10 @@ public class Game  extends JPanel implements Runnable, KeyListener{
 
 	
 	private BufferedImage back; 
-	private int key;
+	private int key, count;
 	private char screen;
 	private ArrayList <AlienShip> aliens;
-	private player player;
+	private PlayerShip player;
 	private ArrayList <ShipMissile> playerMissiles;
 	private ArrayList <AlienMissile> alienMissiles;
 	private ImageIcon background;
@@ -26,12 +26,13 @@ public class Game  extends JPanel implements Runnable, KeyListener{
 	public Game() {
 		new Thread(this).start();	
 		this.addKeyListener(this);
+		count = 0;
 		screen = 'S';
-		player = new player(650,650,100,100);
+		player = new PlayerShip(650,650,2,2,100,100,new ImageIcon("playerspaceship.png"));
 		aliens = new ArrayList<AlienShip>();
 		playerMissiles = new ArrayList<ShipMissile>();
 		alienMissiles = new ArrayList<AlienMissile>();	
-		background = new ImageIcon("/Users/s1932257/Downloads/Space invaders/Background.jpg");
+		background = new ImageIcon("Background.jpg");
 
 	}
 	
@@ -59,11 +60,23 @@ public class Game  extends JPanel implements Runnable, KeyListener{
 					break;
 				case 'G':
 					g2d.drawImage(background.getImage(),0,0,getWidth(),getHeight(), this);
+					count++;
 					drawplayer(g2d);
 					getaliens(g2d);
+					drawaliens(g2d);
+					break;
+			
+		
+				case 'M':
+					g2d.drawImage(background.getImage(),0,0,getWidth(),getHeight(), this);
+					count++;
+					drawplayer(g2d);
+					getaliens2(g2d);
+					drawaliens2(g2d);
 					break;
 			}
 			
+
 
 
 		}
@@ -89,12 +102,53 @@ public class Game  extends JPanel implements Runnable, KeyListener{
 		public void drawplayer(Graphics g2d){
 			g2d.drawImage(player.getPic().getImage(), player.getX(), player.getY(), player.getWidth(), player.getHeight(), this);
 		}
-		public void getaliens(Graphics g2d){
-			
-				g2d.drawImage(AlienShip.getPic().getImage(), aliens.getX(), alien.getY(), alien.getWidth(), alien.getHeight(), this);
+		public void drawaliens(Graphics g2d){
+			for(AlienShip AlienShip: aliens){
+				g2d.drawImage(AlienShip.getPic().getImage(), AlienShip.getX(), AlienShip.getY(), AlienShip.getWidth(), AlienShip.getHeight(), this);
+			}
+		}
+		public ArrayList<AlienShip> getaliens(Graphics g2d) {
+			ArrayList<AlienShip> temp = new ArrayList<>();
+			int rows =5;
+			int baseX = 700;
+			int baseY = 10;
+			int spacingX = 250;
+			int spacingY = 50;
+			for(int i = 0; i < rows; i++) {
+				int numShips = i +1;
+				int startX = baseX - (numShips -1) * spacingX / 2;
+				for(int j = 0; j < numShips; j++) {
+					int x = startX + j * spacingX;
+					int y = baseY + i *spacingY;
+					temp.add(new AlienShip(x, y, 40, 40, 40, new ImageIcon("alien2.png")));
+					
+				}
+
+			}
+			return temp;
+		}
+	public void getaliens2(Graphics g2d) {
+			if(count %200 ==0) {
+				///get screen width
+				int screenWidth = 1400;
+				/// define padding 
+				int padding = 10;
+				/// generate a random x
+				int randX = padding + (int) (Math.random() * (screenWidth - 40 - (2*padding)));
+				/// add the apple at x 
+				aliens.add(new AlienShip(randX,100,40,40, 40, new ImageIcon("alien2.png")));
+				System.err.println("spawned alien at "+ randX);
+
+			}
+		}
+			public void drawaliens2(Graphics g2d){
+			for(AlienShip AlienShip: aliens){
+				g2d.drawImage(AlienShip.getPic().getImage(), AlienShip.getX(), AlienShip.getY(), AlienShip.getWidth(), AlienShip.getHeight(), this);
+				//(draw seperate image)
 			}
 		}
 
+		
 		
 
 		
@@ -126,6 +180,11 @@ public class Game  extends JPanel implements Runnable, KeyListener{
 		System.out.println(key);
 		if(key==32){
 			screen = 'G';
+		}
+				key= e.getKeyCode();
+		System.out.println(key);
+		if(key==77){
+			screen = 'M';
 		}
 		
 		
