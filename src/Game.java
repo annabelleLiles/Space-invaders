@@ -38,7 +38,7 @@ public class Game  extends JPanel implements Runnable, KeyListener{
 		background = new ImageIcon("Background.jpg");
 		alienPic1 = new ImageIcon("/Users/s1932257/Space-invaders/alien1.png");
 		alienPic2 = new ImageIcon("/Users/s1932257/Space-invaders/alien2.png");
-		alienPic3 = new ImageIcon("/Users/s1932257/Space-invaders/alien2.png");
+		alienPic3 = new ImageIcon("/Users/s1932257/Space-invaders/alien3.png");
 
 	}
 	
@@ -68,7 +68,6 @@ public class Game  extends JPanel implements Runnable, KeyListener{
 					g2d.drawImage(background.getImage(),0,0,getWidth(),getHeight(), this);
 					count++;
 					drawplayer(g2d);
-					getaliens1(g2d);
 					drawaliens(g2d);
 					break;
 			
@@ -77,8 +76,7 @@ public class Game  extends JPanel implements Runnable, KeyListener{
 					g2d.drawImage(background.getImage(),0,0,getWidth(),getHeight(), this);
 					count++;
 					drawplayer(g2d);
-					getaliens2(g2d);
-					drawaliens2(g2d);
+					drawaliens(g2d);
 					break;
 			}
 			
@@ -115,7 +113,7 @@ public class Game  extends JPanel implements Runnable, KeyListener{
 			}
 		}
 
-		public ArrayList<AlienShip> getaliens1(Graphics g2d){
+		public ArrayList<AlienShip> getaliens1(){
 			ArrayList<AlienShip> temp = new ArrayList<>();
 			int rows =5;
 			int baseX = 700;
@@ -136,13 +134,13 @@ public class Game  extends JPanel implements Runnable, KeyListener{
 					} else {
 						alienPic = alienPic3;
 					}
-					temp.add(new AlienShip(x, y, 40, 40, 40, alienPic));
+					temp.add(new AlienShip(x, y, 1, 40, 40, alienPic));
 				}
 			}
 			return temp;
 		}
 
-		public ArrayList<AlienShip> getaliens2(Graphics g2d) {
+		public ArrayList<AlienShip> getaliens2() {
 			ArrayList<AlienShip> temp = new ArrayList<>();
 			int rows =4;
 			int baseX = 550;
@@ -163,7 +161,7 @@ public class Game  extends JPanel implements Runnable, KeyListener{
 					} else {
 						alienPic = alienPic3;
 					}
-					temp.add(new AlienShip(x, y, 40, 40, 40, alienPic));
+					temp.add(new AlienShip(x, y, 1, 40, 40, alienPic));
 				}
 
 			}
@@ -209,11 +207,13 @@ public class Game  extends JPanel implements Runnable, KeyListener{
 		System.out.println(key);
 		if(key==32){
 			screen = 'G';
+			aliens = getaliens1();
 		}
 				key= e.getKeyCode();
 		System.out.println(key);
 		if(key==77){
 			screen = 'M';
+			aliens = getaliens2();
 		}
 		
 		
