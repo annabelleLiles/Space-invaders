@@ -70,9 +70,10 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 				case 'G':
 					g2d.drawImage(background.getImage(),0,0,getWidth(),getHeight(), this);
 					count++;
+					
 					drawplayer(g2d);
 					drawaliens(g2d);
-					player.move();
+					
 					break;
 			
 		
@@ -245,7 +246,7 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 	@Override
 	public void mouseClicked(MouseEvent e) {
 		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'mouseClicked'");
+		///throw new UnsupportedOperationException("Unimplemented method 'mouseClicked'");
 	}
 
 
@@ -253,7 +254,7 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 	@Override
 	public void mouseEntered(MouseEvent e) {
 		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'mouseEntered'");
+		///throw new UnsupportedOperationException("Unimplemented method 'mouseEntered'");
 	}
 
 
@@ -261,7 +262,7 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 	@Override
 	public void mouseExited(MouseEvent e) {
 		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'mouseExited'");
+		////throw new UnsupportedOperationException("Unimplemented method 'mouseExited'");
 	}
 
 
@@ -269,7 +270,7 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 	@Override
 	public void mousePressed(MouseEvent e) {
 		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'mousePressed'");
+		////throw new UnsupportedOperationException("Unimplemented method 'mousePressed'");
 	}
 
 
@@ -277,7 +278,7 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 	@Override
 	public void mouseReleased(MouseEvent e) {
 		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'mouseReleased'");
+		////throw new UnsupportedOperationException("Unimplemented method 'mouseReleased'");
 	}
 }
 		
