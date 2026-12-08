@@ -34,7 +34,7 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 		this.addMouseMotionListener(this);
 		count = 0;
 		screen = 'S';
-		player = new PlayerShip(650,650,2,2,100,100,new ImageIcon("playerspaceship.png"));
+		player = new PlayerShip(650,650,0,0,100,100,new ImageIcon("playerspaceship.png"));
 		aliens = new ArrayList<AlienShip>();
 		playerMissiles = new ArrayList<ShipMissile>();
 		alienMissiles = new ArrayList<AlienMissile>();	
@@ -113,7 +113,7 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 		public void drawaliens(Graphics g2d){
 			for(AlienShip AlienShip: aliens){
 				g2d.drawImage(AlienShip.getPic().getImage(), AlienShip.getX(), AlienShip.getY(), AlienShip.getWidth(), AlienShip.getHeight(), this);
-				System.out.println("Alien drawn at: " + AlienShip.getX() + ", " + AlienShip.getY());
+				
 			}
 		}
 
@@ -175,7 +175,7 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 			public void drawaliens2(Graphics g2d){
 			for(AlienShip AlienShip: aliens){
 				g2d.drawImage(AlienShip.getPic().getImage(), AlienShip.getX(), AlienShip.getY(), AlienShip.getWidth(), AlienShip.getHeight(), this);
-				System.out.println("Alien drawn at: " + AlienShip.getX() + ", " + AlienShip.getY());
+				
 			}
 		}
 
@@ -218,15 +218,9 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 		if(key==77){
 			screen = 'M';
 			aliens = getaliens2();
-		}
-		if(key==37){
-			player.setDx(-2);
-		}
-		if(key==39){
-			player.setDx(2);
-		}
+	
 		
-		
+		}
 	}
 
 	//DO NOT DELETE
@@ -236,15 +230,14 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 	}
 	@Override
 	public void mouseMoved(MouseEvent e) {
-		player.setX(e.getX());
+		player.setX(e.getX()-player.getWidth()/2);
 	}
 
 
 
 	@Override
 	public void mouseDragged(MouseEvent e) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'mouseDragged'");
+		player.setX(e.getX());
 	}
 
 

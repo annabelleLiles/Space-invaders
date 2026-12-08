@@ -8,11 +8,7 @@ public class PlayerShip extends Ship {
     this.dy = dy;
   }
 
-  @Override
-  public void move() {
-    x += dx;
-    y += dy;
-  }
+
 
   public int getDx() {
     return dx;
