@@ -8,11 +8,12 @@ import javax.swing.*;
 
 
 
-public class Game  extends JPanel implements Runnable, KeyListener{
+public class Game  extends JPanel implements Runnable, KeyListener, MouseListener, MouseMotionListener{
 
 	
 	private BufferedImage back; 
 	private int key, count;
+	private boolean left;
 	private char screen;
 	private ArrayList <AlienShip> aliens;
 	private PlayerShip player;
@@ -29,6 +30,8 @@ public class Game  extends JPanel implements Runnable, KeyListener{
 	public Game() {
 		new Thread(this).start();	
 		this.addKeyListener(this);
+		this.addMouseListener(this);
+		this.addMouseMotionListener(this);
 		count = 0;
 		screen = 'S';
 		player = new PlayerShip(650,650,2,2,100,100,new ImageIcon("playerspaceship.png"));
@@ -36,9 +39,9 @@ public class Game  extends JPanel implements Runnable, KeyListener{
 		playerMissiles = new ArrayList<ShipMissile>();
 		alienMissiles = new ArrayList<AlienMissile>();	
 		background = new ImageIcon("Background.jpg");
-		alienPic1 = new ImageIcon("/Users/s1932257/Space-invaders/alien1.png");
-		alienPic2 = new ImageIcon("/Users/s1932257/Space-invaders/alien2.png");
-		alienPic3 = new ImageIcon("/Users/s1932257/Space-invaders/alien3.png");
+		alienPic1 = new ImageIcon("alien1.png");
+		alienPic2 = new ImageIcon("alien2.png");
+		alienPic3 = new ImageIcon("alien3.png");
 
 	}
 	
@@ -69,6 +72,7 @@ public class Game  extends JPanel implements Runnable, KeyListener{
 					count++;
 					drawplayer(g2d);
 					drawaliens(g2d);
+					player.move();
 					break;
 			
 		
@@ -215,6 +219,12 @@ public class Game  extends JPanel implements Runnable, KeyListener{
 			screen = 'M';
 			aliens = getaliens2();
 		}
+		if(key==37){
+			player.setDx(-2);
+		}
+		if(key==39){
+			player.setDx(2);
+		}
 		
 		
 	}
@@ -223,6 +233,58 @@ public class Game  extends JPanel implements Runnable, KeyListener{
 	@Override
 	public void keyReleased(KeyEvent e) {
 
+	}
+	@Override
+	public void mouseMoved(MouseEvent e) {
+		player.setX(e.getX());
+	}
+
+
+
+	@Override
+	public void mouseDragged(MouseEvent e) {
+		// TODO Auto-generated method stub
+		throw new UnsupportedOperationException("Unimplemented method 'mouseDragged'");
+	}
+
+
+
+	@Override
+	public void mouseClicked(MouseEvent e) {
+		// TODO Auto-generated method stub
+		throw new UnsupportedOperationException("Unimplemented method 'mouseClicked'");
+	}
+
+
+
+	@Override
+	public void mouseEntered(MouseEvent e) {
+		// TODO Auto-generated method stub
+		throw new UnsupportedOperationException("Unimplemented method 'mouseEntered'");
+	}
+
+
+
+	@Override
+	public void mouseExited(MouseEvent e) {
+		// TODO Auto-generated method stub
+		throw new UnsupportedOperationException("Unimplemented method 'mouseExited'");
+	}
+
+
+
+	@Override
+	public void mousePressed(MouseEvent e) {
+		// TODO Auto-generated method stub
+		throw new UnsupportedOperationException("Unimplemented method 'mousePressed'");
+	}
+
+
+
+	@Override
+	public void mouseReleased(MouseEvent e) {
+		// TODO Auto-generated method stub
+		throw new UnsupportedOperationException("Unimplemented method 'mouseReleased'");
 	}
 }
 		

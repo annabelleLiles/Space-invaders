@@ -4,7 +4,7 @@ public class AlienShip extends Ship {
   private int dx;
 
   public AlienShip(int x, int y, int dx, int width, int height, ImageIcon pic) {
-    super(x, y, pic, width, height);
+    super(x, y,dx,pic, width, height);
     this.dx = dx;
   }
 

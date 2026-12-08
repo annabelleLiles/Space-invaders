@@ -1,21 +1,25 @@
 import javax.swing.*;
 public class Ship {
-protected int x,y,width,height;
+protected int x,y, dx,width,height;
  protected ImageIcon pic;
 
-
-public Ship(){
-this(0,0,null,40,40);
- }
-public Ship(int x, int y, ImageIcon pic, int width, int height){
+public Ship(int x, int y, int dx, ImageIcon pic, int width, int height){
   this.x = x;
   this.y = y;
+  this.dx = dx;
   this.pic = pic;
   this.width = width;
   this.height = height;
 }
 public void move(){
-  x+=1;
+  x+=dx;
+  if(x<=0)
+    x=0;
+  
+  if(x+width>1900)
+    x=(1900-width);
+  
+
 }
 
   public int getX() {

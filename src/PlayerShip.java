@@ -3,7 +3,7 @@ public class PlayerShip extends Ship {
   private int dx, dy;
 
   public PlayerShip(int x, int y, int dx, int dy, int width, int height, ImageIcon pic){
-    super(x, y, pic, width, height);
+    super(x, y, dx, pic, width, height);
     this.dx = dx;
     this.dy = dy;
   }
