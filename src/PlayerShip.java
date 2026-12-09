@@ -1,11 +1,12 @@
 import javax.swing.*;
 public class PlayerShip extends Ship {
-  private int dx, dy;
+  private int dx, dy, health;
 
-  public PlayerShip(int x, int y, int dx, int dy, int width, int height, ImageIcon pic){
-    super(x, y, dx, pic, width, height);
+  public PlayerShip(int x, int y, int dx, int dy, int width, int height, ImageIcon pic, int health){
+    super(x, y, dx, pic, width, height, health);
     this.dx = dx;
     this.dy = dy;
+    this.health = health;
   }
 
 

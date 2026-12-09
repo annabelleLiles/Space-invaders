@@ -35,7 +35,7 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 		this.addMouseMotionListener(this);
 		count = 0;
 		screen = 'S';
-		player = new PlayerShip(650,650,0,0,100,100,new ImageIcon("playerspaceship.png"));
+		player = new PlayerShip(650,650,0,0,100,100,new ImageIcon("playerspaceship.png"),5);
 		aliens = new ArrayList<AlienShip>();
 		playerMissiles = new ArrayList<ShipMissile>();
 		alienMissiles = new ArrayList<AlienMissile>();	
@@ -139,7 +139,7 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 						alien.setDx(-alien.getDx());
 						alien.setY(alien.getY() + 20);
 					}
-
+					break;
 				}
 			}
 		}
@@ -207,29 +207,23 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 		}
 		public ArrayList<AlienShip> getaliens3() {
 			ArrayList<AlienShip> temp = new ArrayList<>();
-			int rows =4;
-			int baseX = 550;
-			int baseY = 30;
-			int spacingX = 300;
-			int spacingY = 50;
-			for(int i = 0; i < rows; i++) {
-				int numShips = i +1;
-				int startX = baseX - (numShips -1) * spacingX / 2;
-				for(int j = 0; j < numShips; j++) {
-					int x = startX + j * spacingX;
-					int y = baseY + i *spacingY;
-					ImageIcon alienPic;
-					if (i == 0) {
-						alienPic = alienPic1;
-					} else if (i == 1) {
-						alienPic = alienPic2;
-					} else {
-						alienPic = alienPic3;
-					}
-					temp.add(new AlienShip(x, y, 1, 40, 40, alienPic,5));
+			int speed =1;
+			temp.add(new AlienShip(600,30,speed,200,200,Bosspic,5));
+			for(int i = 0; i < 4; i++) {
+				int y = 30 + i * 10;
+				temp.add(new AlienShip(500, y, 1, 40, 40, alienPic1,5));
+				temp.add(new AlienShip(550, y, 1, 40, 40, alienPic1,5));
+				temp.add(new AlienShip(810, y, 1, 40, 40, alienPic1,5));
+				temp.add(new AlienShip(860, y, 1, 40, 40, alienPic1,5));
 				}
+				for(int j = 0; j < 6; j++) {
+					temp.add(new AlienShip(600 +j * 40, 240, speed, 40, 40, alienPic2,5));
+				}
+			
+					
+				
 
-			}
+			
 			return temp;
 		}
 		public void drawaliens3(Graphics g2d){
@@ -283,6 +277,10 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 			aliens = getaliens2();
 	
 		
+		}
+		if(key==66){
+			screen = 'B';
+			aliens = getaliens3();
 		}
 	}
 
