@@ -1,15 +1,16 @@
 import javax.swing.*;
 public class Ship {
-protected int x,y, dx,width,height;
+protected int x,y, dx,width,height, health;
  protected ImageIcon pic;
 
-public Ship(int x, int y, int dx, ImageIcon pic, int width, int height){
+public Ship(int x, int y, int dx, ImageIcon pic, int width, int height, int health){
   this.x = x;
   this.y = y;
   this.dx = dx;
   this.pic = pic;
   this.width = width;
   this.height = height;
+  this.health = health;
 }
 public void move(){
   x+=dx;
@@ -69,5 +70,11 @@ public void move(){
 
   public void setPic(ImageIcon pic) {
     this.pic = pic;
+  }
+  public int getDx() {
+    return dx;
+  }
+  public void setDx(int dx) {
+    this.dx = dx;
   }
 }

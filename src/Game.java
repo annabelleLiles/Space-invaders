@@ -23,6 +23,7 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 	private ImageIcon alienPic1;
 	private ImageIcon alienPic2;
 	private ImageIcon alienPic3;
+	private ImageIcon Bosspic;
 
 	
 	
@@ -42,6 +43,7 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 		alienPic1 = new ImageIcon("alien1.png");
 		alienPic2 = new ImageIcon("alien2.png");
 		alienPic3 = new ImageIcon("alien3.png");
+		Bosspic = new ImageIcon("bossalien.png");
 
 	}
 	
@@ -70,7 +72,7 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 				case 'G':
 					g2d.drawImage(background.getImage(),0,0,getWidth(),getHeight(), this);
 					count++;
-					
+					movealiens();
 					drawplayer(g2d);
 					drawaliens(g2d);
 					
@@ -80,10 +82,20 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 				case 'M':
 					g2d.drawImage(background.getImage(),0,0,getWidth(),getHeight(), this);
 					count++;
+					movealiens();
 					drawplayer(g2d);
 					drawaliens(g2d);
 					break;
+				case 'B':
+					g2d.drawImage(background.getImage(),0,0,getWidth(),getHeight(), this);
+					count++;
+					movealiens();
+					drawplayer(g2d);
+					drawaliens(g2d);
+					break;
+					
 			}
+
 			
 
 
@@ -117,6 +129,20 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 				
 			}
 		}
+		public void movealiens(){
+			for (AlienShip AlienShip: aliens){
+				AlienShip.move();
+			}
+			for( AlienShip AlienShip: aliens){
+				if(AlienShip.getX() <= 0 || AlienShip.getX() + AlienShip.getWidth()>= 1400){
+					for(AlienShip alien: aliens){
+						alien.setDx(-alien.getDx());
+						alien.setY(alien.getY() + 20);
+					}
+
+				}
+			}
+		}
 
 		public ArrayList<AlienShip> getaliens1(){
 			ArrayList<AlienShip> temp = new ArrayList<>();
@@ -139,7 +165,7 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 					} else {
 						alienPic = alienPic3;
 					}
-					temp.add(new AlienShip(x, y, 1, 40, 40, alienPic));
+					temp.add(new AlienShip(x, y, 1, 40, 40, alienPic, 5));
 				}
 			}
 			return temp;
@@ -166,7 +192,7 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 					} else {
 						alienPic = alienPic3;
 					}
-					temp.add(new AlienShip(x, y, 1, 40, 40, alienPic));
+					temp.add(new AlienShip(x, y, 1, 40, 40, alienPic,5));
 				}
 
 			}
@@ -174,6 +200,39 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 		}
 	
 			public void drawaliens2(Graphics g2d){
+			for(AlienShip AlienShip: aliens){
+				g2d.drawImage(AlienShip.getPic().getImage(), AlienShip.getX(), AlienShip.getY(), AlienShip.getWidth(), AlienShip.getHeight(), this);
+				
+			}
+		}
+		public ArrayList<AlienShip> getaliens3() {
+			ArrayList<AlienShip> temp = new ArrayList<>();
+			int rows =4;
+			int baseX = 550;
+			int baseY = 30;
+			int spacingX = 300;
+			int spacingY = 50;
+			for(int i = 0; i < rows; i++) {
+				int numShips = i +1;
+				int startX = baseX - (numShips -1) * spacingX / 2;
+				for(int j = 0; j < numShips; j++) {
+					int x = startX + j * spacingX;
+					int y = baseY + i *spacingY;
+					ImageIcon alienPic;
+					if (i == 0) {
+						alienPic = alienPic1;
+					} else if (i == 1) {
+						alienPic = alienPic2;
+					} else {
+						alienPic = alienPic3;
+					}
+					temp.add(new AlienShip(x, y, 1, 40, 40, alienPic,5));
+				}
+
+			}
+			return temp;
+		}
+		public void drawaliens3(Graphics g2d){
 			for(AlienShip AlienShip: aliens){
 				g2d.drawImage(AlienShip.getPic().getImage(), AlienShip.getX(), AlienShip.getY(), AlienShip.getWidth(), AlienShip.getHeight(), this);
 				
@@ -213,7 +272,10 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 		if(key==32){
 			screen = 'G';
 			aliens = getaliens1();
-		}
+  
+
+}
+		
 				key= e.getKeyCode();
 		System.out.println(key);
 		if(key==77){

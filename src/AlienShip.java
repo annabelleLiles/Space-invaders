@@ -3,12 +3,13 @@ import javax.swing.*;
 public class AlienShip extends Ship {
   private int dx;
 
-  public AlienShip(int x, int y, int dx, int width, int height, ImageIcon pic) {
-    super(x, y,dx,pic, width, height);
+  public AlienShip(int x, int y, int dx, int width, int height, ImageIcon pic, int health) {
+    super(x, y,dx,pic, width, height, health);
     this.dx = dx;
+    this.health = health;
   }
 
-  @Override
+ @Override
   public void move() {
     x += dx;
   }
