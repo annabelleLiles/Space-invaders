@@ -24,6 +24,9 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 	private ImageIcon alienPic2;
 	private ImageIcon alienPic3;
 	private ImageIcon Bosspic;
+	private ImageIcon alienMissile;
+	private ImageIcon playerMissile;
+
 
 	
 	
@@ -44,6 +47,8 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 		alienPic2 = new ImageIcon("alien2.png");
 		alienPic3 = new ImageIcon("alien3.png");
 		Bosspic = new ImageIcon("bossalien.png");
+		alienMissile = new ImageIcon("/Users/s1932257/Space-invaders-2/alienblaster.png");
+		playerMissile = new ImageIcon("/Users/s1932257/Space-invaders-2/shipblaster.png");
 
 	}
 	
@@ -93,6 +98,11 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 					drawplayer(g2d);
 					drawaliens(g2d);
 					break;
+				case 'W':
+					break;
+				case 'L':
+					break;
+
 					
 			}
 
@@ -208,9 +218,9 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 		public ArrayList<AlienShip> getaliens3() {
 			ArrayList<AlienShip> temp = new ArrayList<>();
 			int speed =1;
-			temp.add(new AlienShip(600,30,speed,200,200,Bosspic,5));
+			temp.add(new AlienShip(600,20,speed,200,200,Bosspic,5));
 			for(int i = 0; i < 4; i++) {
-				int y = 30 + i * 10;
+				int y = 30 + i * 60;
 				temp.add(new AlienShip(500, y, 1, 40, 40, alienPic1,5));
 				temp.add(new AlienShip(550, y, 1, 40, 40, alienPic1,5));
 				temp.add(new AlienShip(810, y, 1, 40, 40, alienPic1,5));
@@ -230,6 +240,27 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 			for(AlienShip AlienShip: aliens){
 				g2d.drawImage(AlienShip.getPic().getImage(), AlienShip.getX(), AlienShip.getY(), AlienShip.getWidth(), AlienShip.getHeight(), this);
 				
+			}
+		}
+		public void getPlayerMissiles(Graphics g2d){
+			for(int i = playerMissiles.size() - 1; i >= 0; i--){
+				ShipMissile missile = playerMissiles.get(i);
+				missile.move();
+				g2d.drawImage(missile.getPic().getImage(), missile.getX(), missile.getY(), missile.getWidth(), missile.getHeight(), this);
+
+				if(missile.getY() + missile.getHeight()< 0) {
+					playerMissiles.remove(i);
+				}
+				for(int j = aliens.size() - 1; j>=0; j--){
+					AlienShip alien = aliens.get(j);
+					Rectangle missileBox = new Rectangle(missile.getX(), missile.getY(), missile.getWidth(), missile.getHeight());
+					Rectangle alienBox = new Rectangle(alien.getX(), alien.getY(), alien.getWidth(), alien.getHeight());
+					if(missileBox.intersects(alienBox)){
+						playerMissiles.remove(i);
+						aliens.remove(j);
+						break;
+					}
+				}
 			}
 		}
 
