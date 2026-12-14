@@ -263,6 +263,27 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 				}
 			}
 		}
+		public void updatePlayerMissiles(Graphics g2d){
+			for(int i = playerMissiles.size() - 1; i >= 0; i--){
+				ShipMissile missile = playerMissiles.get(i);
+				missile.move();
+				g2d.drawImage(missile.getPic().getImage(), missile.getX(), missile.getY(), missile.getWidth(), missile.getHeight(), this);
+				if(missile.getY() + missile.getHeight() < 0) {
+					playerMissiles.remove(i);
+				}
+				for(int j = aliens.size() - 1; j >= 0; j--){
+					if(missile.hit(aliens.get(j))){
+						playerMissiles.remove(i);
+						aliens.remove(j);
+						
+					}
+				}
+			}
+		}
+			
+			
+
+		
 
 		
 		
@@ -373,7 +394,7 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 		// TODO Auto-generated method stub
 		////throw new UnsupportedOperationException("Unimplemented method 'mouseReleased'");
 	}
-}
+			}
 		
 		
 		

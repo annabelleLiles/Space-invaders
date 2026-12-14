@@ -1,6 +1,6 @@
 import javax.swing.*;
 public class PlayerShip extends Ship {
-  private int dx, dy, health;
+  private int dx, dy;
 
   public PlayerShip(int x, int y, int dx, int dy, int width, int height, ImageIcon pic, int health){
     super(x, y, dx, pic, width, height, health);

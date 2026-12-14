@@ -1,7 +1,9 @@
 import javax.swing.*;
+import java.awt.Rectangle;
 public class Ship {
 protected int x,y, dx,width,height, health;
  protected ImageIcon pic;
+ private Rectangle bounds;
 
 public Ship(int x, int y, int dx, ImageIcon pic, int width, int height, int health){
   this.x = x;
@@ -11,6 +13,23 @@ public Ship(int x, int y, int dx, ImageIcon pic, int width, int height, int heal
   this.width = width;
   this.height = height;
   this.health = health;
+}
+
+public Rectangle getBounds() {
+  bounds = new Rectangle(x,y,width,height);
+  return bounds;
+}
+public int getHealth() {
+  return health;
+}
+public void setHealth(int health) {
+  this.health = health;
+}
+public void takeDamage(int amount){
+  health -= amount;
+}
+public boolean isDead(){
+  return health <= 0;
 }
 public void move(){
   x+=dx;

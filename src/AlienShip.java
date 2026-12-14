@@ -1,7 +1,6 @@
 import javax.swing.*;
 
 public class AlienShip extends Ship {
-  private int dx;
 
   public AlienShip(int x, int y, int dx, int width, int height, ImageIcon pic, int health) {
     super(x, y,dx,pic, width, height, health);
