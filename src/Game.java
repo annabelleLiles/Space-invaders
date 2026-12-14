@@ -362,6 +362,8 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 	public void mousePressed(MouseEvent e) {
 		// TODO Auto-generated method stub
 		////throw new UnsupportedOperationException("Unimplemented method 'mousePressed'");
+		int mx = player.getX() + player.getWidth() / 2 - 5;
+		playerMissiles.add(new ShipMissile(mx, player.getY(), 6, 10, 30, new ImageIcon("shipblaster.png") ));
 	}
 
 
