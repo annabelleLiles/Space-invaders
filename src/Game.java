@@ -20,6 +20,9 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 	private ArrayList <ShipMissile> playerMissiles;
 	private ArrayList <AlienMissile> alienMissiles;
 	private ImageIcon background;
+	private ImageIcon win;
+	private ImageIcon lose;
+	private ImageIcon start;
 	private ImageIcon alienPic1;
 	private ImageIcon alienPic2;
 	private ImageIcon alienPic3;
@@ -39,11 +42,14 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 		count = 0;
 	
 		screen = 'S';
-		player = new PlayerShip(650,650,0,0,100,100,new ImageIcon("playerspaceship.png"),5);
+		player = new PlayerShip(650,500,0,0,100,100,new ImageIcon("playerspaceship.png"),5);
 		aliens = new ArrayList<AlienShip>();
 		playerMissiles = new ArrayList<ShipMissile>();
 		alienMissiles = new ArrayList<AlienMissile>();	
 		background = new ImageIcon("Background.jpg");
+		win = new ImageIcon("win.png");
+		lose = new ImageIcon("lose.png");
+		start = new ImageIcon("start.png");
 		alienPic1 = new ImageIcon("alien1.png");
 		alienPic2 = new ImageIcon("alien2.png");
 		alienPic3 = new ImageIcon("alien3.png");
@@ -74,6 +80,7 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 			switch(screen) {
 				case 'S':
 					g2d.drawImage(background.getImage(),0,0,getWidth(),getHeight(), this);
+					g2d.drawImage(start.getImage(),0,0,getWidth(),getHeight(), this);
 					break;
 				case 'G':
 					g2d.drawImage(background.getImage(),0,0,getWidth(),getHeight(), this);
@@ -83,12 +90,12 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 					g2d.setColor(Color.BLACK);
 					g2d.drawString("health: "+ player.getHealth(),100, 500);
 					movealiens();
-					movealiens();
 					drawplayer(g2d);
 					drawaliens(g2d);
 					updatePlayerMissiles(g2d);
 					updateAlienMissiles(g2d);
 					if (aliens.isEmpty()) {
+						aliens = getaliens2();
           				screen = 'M';
        					 }
 					if(player.getHealth() == 0){
@@ -111,6 +118,7 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 					updatePlayerMissiles(g2d);
 					updateAlienMissiles(g2d);
 					if (aliens.isEmpty()) {
+					aliens = getaliens3();
                    screen = 'B';
                    }
 				   if(player.getHealth() == 0){
@@ -130,6 +138,7 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 					updatePlayerMissiles(g2d);
 					updateAlienMissiles(g2d);
 					if (aliens.isEmpty()) {
+						aliens = getaliens4();
                      screen = 'O';
                      }
 					 if(player.getHealth() == 0){
@@ -156,8 +165,10 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 					}
 					break;
 				case 'W':
+					g2d.drawImage(win.getImage(),0,0,getWidth(),getHeight(), this);
 					break;
 				case 'L':
+					g2d.drawImage(lose.getImage(),0,0,getWidth(),getHeight(), this);
 					break;
 
 					
@@ -211,7 +222,7 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 			}
 		}
 
-		public ArrayList<AlienShip> getaliens1(){
+		public ArrayList<AlienShip> getaliens1(){  /// Had help from Maddie because I was really confused on how to even work the aliens
 			ArrayList<AlienShip> temp = new ArrayList<>();
 			int rows =5;
 			int baseX = 700;
@@ -238,7 +249,7 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 			return temp;
 		}
 
-		public ArrayList<AlienShip> getaliens2() {
+		public ArrayList<AlienShip> getaliens2() {  // ai helped with thespread out placement I asked it to help me create a different layout for the aliens
 			ArrayList<AlienShip> temp = new ArrayList<>();
 			int rows =4;
 			int baseX = 550;
@@ -272,7 +283,7 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 				
 			}
 		}
-		public ArrayList<AlienShip> getaliens3() {
+		public ArrayList<AlienShip> getaliens3() { /// ai helped with the box formation around the boss and the drawing of the boss 
 			ArrayList<AlienShip> temp = new ArrayList<>();
 			int speed =1;
 			temp.add(new AlienShip(600,20,speed,200,200,Bosspic,5));
@@ -299,10 +310,10 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 				
 			}
 		}
-		public ArrayList<AlienShip> getaliens4() {
+		public ArrayList<AlienShip> getaliens4() {  // I some how made it so the boss alien and the baby aliens moved in different directions 
 			ArrayList<AlienShip> temp = new ArrayList<>();
 			int speed =1;
-			temp.add(new AlienShip(600,20,speed,200,200,Bosspic,5));
+			temp.add(new AlienShip(600,20,-1,200,200,Bosspic,5));
 			for(int i = 0; i < 4; i++) {
 				int y = 30 + i * 60;
 				temp.add(new AlienShip(500, y, 1, 40, 40, alienPic1,5));
@@ -329,7 +340,7 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 		
 		
 		
-		public void updatePlayerMissiles(Graphics g2d){
+		public void updatePlayerMissiles(Graphics g2d){  // I so confused on this part so Maddie helped me understand the gists of it and then ai helped mactually put that into my code 
 			for(int i = playerMissiles.size() - 1; i>= 0; i-- ){
 				ShipMissile missile = playerMissiles.get(i);
 				missile.move();
@@ -347,11 +358,11 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 			}
 			}
 		}
-		public void fireAlienMissile(){
+		public void fireAlienMissile(){  // aihelped me to figure out how to get the aliens toshoot At the player
 			if(aliens.isEmpty()) return;
 			AlienShip shooter = aliens.get((int)(Math.random() * aliens.size()));
-			int mx = shooter.getX()+ shooter.getWidth() / 2 -10;
-			alienMissiles.add(new AlienMissile(mx, shooter.getY() + shooter.getHeight(), 2, 10, 30, new ImageIcon("alienblaster.png")));
+			int mx = shooter.getX()+ shooter.getWidth() / 2 - 5;
+			alienMissiles.add(new AlienMissile(mx, shooter.getY() + shooter.getHeight(), 1, 30, 50, new ImageIcon("alienblaster.png")));
 
 		}
 		public void updateAlienMissiles(Graphics g2d){
@@ -365,7 +376,7 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 				 }
 				if(missile.hit(player)){
 					alienMissiles.remove(i);
-					player.takeDamage(1);
+					player.takeDamage(0);
 					if(player.isDead()){
 						screen = 'L';
 					}
@@ -374,7 +385,7 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 
 		}
 		public void moveAliens(){
-			if(count % 5 != 0) return;
+			if(count % 2 != 0) return;
 			for(AlienShip AlienShip: aliens){
 				AlienShip.move();
 			}
@@ -382,7 +393,7 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 				if(AlienShip.getX() <= 0 || AlienShip.getX() + AlienShip.getWidth() >= getWidth()) {
 				for(AlienShip alien : aliens){
 					alien.setDx(-alien.getDx());
-					alien.setY(alien.getY() + 20);
+					alien.setY(alien.getY() + 10);
 				}	
 				break;
 			}
@@ -433,7 +444,7 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 		
 				key= e.getKeyCode();
 		System.out.println(key);
-		if(key==77){
+		if(key==0){
 			screen = 'M';
 			aliens = getaliens2();
 	
@@ -496,9 +507,9 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 	public void mousePressed(MouseEvent e) {
 		// TODO Auto-generated method stub
 		////throw new UnsupportedOperationException("Unimplemented method 'mousePressed'");
-		if(screen == 'S' || screen == 'L' || screen == 'W') return;
+		if(screen == 'S' || screen == 'L' || screen == 'W') return; // needed help firing the missiles so I asked aiwhat I wasdoing wrong
 		int mx = player.getX() + player.getWidth() / 2 - 5;
-		playerMissiles.add(new ShipMissile(mx, player.getY(), 6, 10, 30, new ImageIcon("shipblaster.png") ));
+		playerMissiles.add(new ShipMissile(mx, player.getY(), 6, 30, 50, new ImageIcon("shipblaster.png") ));
 	}
 
 
