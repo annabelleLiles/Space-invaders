@@ -13,7 +13,6 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 	
 	private BufferedImage back; 
 	private int key, count;
-	private boolean left;
 	private char screen;
 	private ArrayList <AlienShip> aliens;
 	private PlayerShip player;
@@ -286,7 +285,7 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 		public ArrayList<AlienShip> getaliens3() { /// ai helped with the box formation around the boss and the drawing of the boss 
 			ArrayList<AlienShip> temp = new ArrayList<>();
 			int speed =1;
-			temp.add(new AlienShip(600,20,speed,200,200,Bosspic,5));
+			temp.add(new  BossAlien(600,20,speed,200,200,Bosspic,7));
 			for(int i = 0; i < 4; i++) {
 				int y = 30 + i * 60;
 				temp.add(new AlienShip(500, y, 1, 40, 40, alienPic1,5));
@@ -313,7 +312,7 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 		public ArrayList<AlienShip> getaliens4() {  // I some how made it so the boss alien and the baby aliens moved in different directions 
 			ArrayList<AlienShip> temp = new ArrayList<>();
 			int speed =1;
-			temp.add(new AlienShip(600,20,-1,200,200,Bosspic,5));
+			temp.add(new  BossAlien(600,20,-1,200,200,Bosspic,10));
 			for(int i = 0; i < 4; i++) {
 				int y = 30 + i * 60;
 				temp.add(new AlienShip(500, y, 1, 40, 40, alienPic1,5));
@@ -351,8 +350,23 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 			}
 			for(int j = aliens.size() - 1; j>= 0; j--){
 				if(missile.hit(aliens.get(j))){
-					playerMissiles.remove(i);
+					playerMissiles.remove(j);
 					aliens.remove(j);
+					continue;
+				}
+					for(int k = aliens.size() - 1; k>= 0; k--){
+
+				AlienShip alien = aliens.get(j);
+					if(alien instanceof BossAlien){
+						alien.takeDamage(1);
+						if(alien.isDead()){
+							aliens.remove(k);
+						}
+						else{
+						aliens.remove(k);
+						}
+					}
+					
 					break;
 				}
 			}
@@ -401,6 +415,16 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 			
 			
 		}
+	private void reset(){
+		player.setX(650);
+		player.setY(500);
+		player.setHealth(5);
+		
+		playerMissiles.clear();
+		alienMissiles.clear();
+		count = 0;
+		screen = 'S';
+	}
 			
 
 		
@@ -435,30 +459,14 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 		
 		key= e.getKeyCode();
 		System.out.println(key);
-		if(key==144){ // change this is back to space on macs
+		if(key == 144 && (screen == 'S' || screen == 'L' || screen == 'W')){
+			reset();
+		} 
+		if(key == 144){
 			screen = 'G';
 			aliens = getaliens1();
-  
-
-}
-		
-				key= e.getKeyCode();
-		System.out.println(key);
-		if(key==0){
-			screen = 'M';
-			aliens = getaliens2();
-	
-		
 		}
-		if(key==66){
-			screen = 'B';
-			aliens = getaliens3();
-		}
-		if(key== 37){ 
-			screen = 'O';
-			aliens = getaliens4();
-		}
-	}
+	} 	 
 
 	//DO NOT DELETE
 	@Override
