@@ -159,7 +159,7 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 					updatePlayerMissiles(g2d);
 					updateAlienMissiles(g2d);
 					if (aliens.isEmpty()) {
-          			screen = 'W';
+					screen = 'W';
        				 }
 					 if(player.getHealth() == 0){
 					screen = 'L';	
@@ -176,14 +176,10 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 					drawplayer(g2d);
 					drawplayer2(g2d);
 					drawaliens(g2d);
+					getaliens5();
 					updatePlayerMissiles(g2d);
 					updateAlienMissiles(g2d);
-					if (aliens.isEmpty()) {
-          			screen = 'W';
-       				 }
-					 if(player.getHealth() == 0){
-					screen = 'L';	
-					}
+					
 				case 'W':
 					g2d.drawImage(win.getImage(),0,0,getWidth(),getHeight(), this);
 					break;
@@ -539,7 +535,7 @@ public ArrayList<AlienShip> getaliens5() {
 		
 		key= e.getKeyCode();
 		System.out.println(key);
-		if(key == 82 && (screen == 'S' || screen == 'L' || screen == 'W')){
+		if(key == 82 && (screen == 'S' || screen == 'L' )){
 			reset();
 		} 
 		if(key == 32){
@@ -549,11 +545,18 @@ public ArrayList<AlienShip> getaliens5() {
 		}
 		if(key == 67 && isPlaying()){
 			player.setHealth(Math.min(100, player.getHealth() + 25));
-		}
-		if(screen == 'W' && key == 84){
+		}if (screen == 'W'){
+			if(key == 84){
+			aliens = getaliens5();
+			playerMissiles.clear();
+			alienMissiles.clear();
+			count = 0;
 			screen = 'T';
-			return;
+		} else if (key == 82){
+			reset();
 		}
+		}
+		
 		if(key == 37){
 			player2.setX(Math.max(0, player2.getX() - 5));
 		}
@@ -561,6 +564,9 @@ public ArrayList<AlienShip> getaliens5() {
 			player2.setX(Math.min(getWidth() - player2.getWidth(), player2.getX() + 5));
 		} else if( key ==40){
 			firefor(player2);
+		}
+		if(key == 73){
+			screen = 'W';
 		}
 	} 	 
 
