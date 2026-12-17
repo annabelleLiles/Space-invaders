@@ -15,7 +15,7 @@ public Ship(int x, int y, int dx, ImageIcon pic, int width, int height, int heal
   this.health = health;
 }
 
-public Rectangle getBounds() {
+public Rectangle getBounds() {      ///// had to figure out the collsion effects
   bounds = new Rectangle(x,y,width,height);
   return bounds;
 }

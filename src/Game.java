@@ -22,6 +22,7 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 	private ImageIcon background;
 	private ImageIcon win;
 	private ImageIcon lose;
+	private ImageIcon extraLevel;
 	private ImageIcon start;
 	private ImageIcon alienPic1;
 	private ImageIcon alienPic2;
@@ -43,7 +44,8 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 	
 		screen = 'S';
 		player = new PlayerShip(650,500,0,0,100,100,new ImageIcon("playerspaceship.png"),5);
-		player2 = new PlayerShip(500,500,0,0,100,100,new ImageIcon("playerspaceship.png"),5);
+		player2 = new PlayerShip(500,500,2,0,100,100,new ImageIcon("Player2.png"),5);
+		extraLevel = new ImageIcon("ExtraLevel.png");
 		aliens = new ArrayList<AlienShip>();
 		playerMissiles = new ArrayList<ShipMissile>();
 		alienMissiles = new ArrayList<AlienMissile>();	
@@ -86,7 +88,7 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 				case 'G':
 					g2d.drawImage(background.getImage(),0,0,getWidth(),getHeight(), this);
 					count++;
-					if(count % 300 == 0) fireAlienMissile();
+					if(count % 300 == 0) fireAlienMissile();  ///// I was confused on how to make the missles fire slower so I asked ai for help and it told me about this
 					g2d.setFont(new Font ("Broadway", Font.BOLD, 30));
 					g2d.setColor(Color.BLACK);
 					g2d.drawString("health: "+ player.getHealth(),100, 500);
@@ -165,6 +167,9 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 					screen = 'L';	
 					}
 					break;
+				case 'R':
+				g2d.drawImage(extraLevel.getImage(), 0, 0, getWidth(), getHeight(), this);
+					break;
 				case 'T':
 					g2d.drawImage(background.getImage(),0,0,getWidth(),getHeight(), this);
 					count++;
@@ -176,9 +181,14 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 					drawplayer(g2d);
 					drawplayer2(g2d);
 					drawaliens(g2d);
-					getaliens5();
+					
 					updatePlayerMissiles(g2d);
 					updateAlienMissiles(g2d);
+
+					if (aliens.isEmpty()) {
+					screen = 'W';
+       				 }
+					break;
 					
 				case 'W':
 					g2d.drawImage(win.getImage(),0,0,getWidth(),getHeight(), this);
@@ -495,10 +505,10 @@ public ArrayList<AlienShip> getaliens5() {
 		return screen == 'G' || screen == 'M' || screen == 'B' || screen == 'O';
 	}
 	private int getWingManX(){
-		return getWidth()- player.getX() - player.getWidth();
+		return getWidth()- player.getX() - player.getWidth();          /////For all of these I used ai to help me achieve making a wingman when lives get 2 and making a together level when you win the whole game so you can play with another person
 	}
 	private void firefor(PlayerShip player2){
-		int mx = player2.getX() + player2.getWidth() / 2 - 5;
+		int mx = player2.getX() + player2.getWidth() / 2 - 20;
 		playerMissiles.add(new ShipMissile(mx, player2.getY(), 6, 30, 50, new ImageIcon("shipblaster.png") ));
 	}
 			
@@ -515,7 +525,6 @@ public ArrayList<AlienShip> getaliens5() {
 
 
 	
-
 
 
 	//DO NOT DELETE
@@ -546,6 +555,7 @@ public ArrayList<AlienShip> getaliens5() {
 		if(key == 67 && isPlaying()){
 			player.setHealth(Math.min(100, player.getHealth() + 25));
 		}if (screen == 'W'){
+			
 			if(key == 84){
 			aliens = getaliens5();
 			playerMissiles.clear();
@@ -556,12 +566,24 @@ public ArrayList<AlienShip> getaliens5() {
 			reset();
 		}
 		}
+		if(key == 54){
+			screen = 'R';
+			if(key == 84){
+				aliens = getaliens5();
+			playerMissiles.clear();
+			alienMissiles.clear();
+			count = 0;
+			screen = 'T';
+				}
+				return;
+			}
+		
 		
 		if(key == 37){
-			player2.setX(Math.max(0, player2.getX() - 5));
+			player2.setX(Math.max(0, player2.getX() - 20));
 		}
 		else if(key == 39){
-			player2.setX(Math.min(getWidth() - player2.getWidth(), player2.getX() + 5));
+			player2.setX(Math.min(getWidth() - player2.getWidth(), player2.getX() + 20));
 		} else if( key ==40){
 			firefor(player2);
 		}

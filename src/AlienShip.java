@@ -18,7 +18,7 @@ public Rectangle bounds;
   @Override
   public Rectangle getBounds(){
     int padding = 10;
-    return new Rectangle(x-padding, y-padding, width+padding*2, height+padding*2);
+    return new Rectangle(x-padding, y-padding, width+padding*2, height+padding*2);  // this was me and ai tinkering with how to make the missiles have a bigger padding (i kinda disregarded theis after a while it works fine now)
   }
 
   public int getDx() {
