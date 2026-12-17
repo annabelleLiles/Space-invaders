@@ -84,7 +84,7 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 				case 'G':
 					g2d.drawImage(background.getImage(),0,0,getWidth(),getHeight(), this);
 					count++;
-					if(count % 100 == 0) fireAlienMissile();
+					if(count % 300 == 0) fireAlienMissile();
 					g2d.setFont(new Font ("Broadway", Font.BOLD, 30));
 					g2d.setColor(Color.BLACK);
 					g2d.drawString("health: "+ player.getHealth(),100, 500);
@@ -107,7 +107,7 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 				case 'M':
 					g2d.drawImage(background.getImage(),0,0,getWidth(),getHeight(), this);
 					count++;
-					if(count % 100 == 0) fireAlienMissile();
+					if(count % 300 == 0) fireAlienMissile();
 					g2d.setFont(new Font ("Broadway", Font.BOLD, 30));
 					g2d.setColor(Color.BLACK);
 					g2d.drawString("health: "+ player.getHealth(),100, 500);
@@ -127,7 +127,7 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 				case 'B':
 					g2d.drawImage(background.getImage(),0,0,getWidth(),getHeight(), this);
 					count++;
-					if(count % 100 == 0) fireAlienMissile();
+					if(count % 300 == 0) fireAlienMissile();
 					g2d.setFont(new Font ("Broadway", Font.BOLD, 30));
 					g2d.setColor(Color.BLACK);
 					g2d.drawString("health: "+ player.getHealth(),100, 500);
@@ -147,7 +147,7 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 				case 'O':
 					g2d.drawImage(background.getImage(),0,0,getWidth(),getHeight(), this);
 					count++;
-					if(count % 100 == 0) fireAlienMissile();
+					if(count % 300 == 0) fireAlienMissile();
 					g2d.setFont(new Font ("Broadway", Font.BOLD, 30));
 					g2d.setColor(Color.BLACK);
 					g2d.drawString("health: "+ player.getHealth(),100, 500);
@@ -199,6 +199,9 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 		}
 		public void drawplayer(Graphics g2d){
 			g2d.drawImage(player.getPic().getImage(), player.getX(), player.getY(), player.getWidth(), player.getHeight(), this);
+		if(player.getHealth() <= 2){
+			g2d.drawImage(player.getPic().getImage(), getWingManX(), player.getY(), player.getWidth(), player.getHeight(), this);
+		}
 		}
 		public void drawaliens(Graphics g2d){
 			for(AlienShip AlienShip: aliens){
@@ -242,7 +245,7 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 					} else {
 						alienPic = alienPic3;
 					}
-					temp.add(new AlienShip(x, y, -1, 40, 40, alienPic, 5));
+					temp.add(new AlienShip(x, y, -1, 40, 40, alienPic, 1));
 				}
 			}
 			return temp;
@@ -269,7 +272,7 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 					} else {
 						alienPic = alienPic3;
 					}
-					temp.add(new AlienShip(x, y, 1, 40, 40, alienPic,5));
+					temp.add(new AlienShip(x, y, 1, 40, 40, alienPic,1));
 				}
 
 			}
@@ -288,13 +291,13 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 			temp.add(new  BossAlien(600,20,speed,200,200,Bosspic,7));
 			for(int i = 0; i < 4; i++) {
 				int y = 30 + i * 60;
-				temp.add(new AlienShip(500, y, 1, 40, 40, alienPic1,5));
-				temp.add(new AlienShip(550, y, 1, 40, 40, alienPic1,5));
-				temp.add(new AlienShip(810, y, 1, 40, 40, alienPic1,5));
-				temp.add(new AlienShip(860, y, 1, 40, 40, alienPic1,5));
+				temp.add(new AlienShip(500, y, 1, 40, 40, alienPic1,1));
+				temp.add(new AlienShip(550, y, 1, 40, 40, alienPic1,1));
+				temp.add(new AlienShip(810, y, 1, 40, 40, alienPic1,1));
+				temp.add(new AlienShip(860, y, 1, 40, 40, alienPic1,1));
 				}
 				for(int j = 0; j < 6; j++) {
-					temp.add(new AlienShip(600 +j * 40, 240, speed, 40, 40, alienPic2,5));
+					temp.add(new AlienShip(600 +j * 40, 240, speed, 40, 40, alienPic2,1));
 				}
 			
 					
@@ -315,13 +318,13 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 			temp.add(new  BossAlien(600,20,-1,200,200,Bosspic,10));
 			for(int i = 0; i < 4; i++) {
 				int y = 30 + i * 60;
-				temp.add(new AlienShip(500, y, 1, 40, 40, alienPic1,5));
-				temp.add(new AlienShip(550, y, 1, 40, 40, alienPic1,5));
-				temp.add(new AlienShip(810, y, 1, 40, 40, alienPic1,5));
-				temp.add(new AlienShip(860, y, 1, 40, 40, alienPic1,5));
+				temp.add(new AlienShip(500, y, 1, 40, 40, alienPic1,1));
+				temp.add(new AlienShip(550, y, 1, 40, 40, alienPic1,1));
+				temp.add(new AlienShip(810, y, 1, 40, 40, alienPic1,1));
+				temp.add(new AlienShip(860, y, 1, 40, 40, alienPic1,1));
 				}
 				for(int j = 0; j < 6; j++) {
-					temp.add(new AlienShip(600 +j * 40, 240, speed, 40, 40, alienPic2,5));
+					temp.add(new AlienShip(600 +j * 40, 240, speed, 40, 40, alienPic2,1));
 				}
 			
 					
@@ -349,21 +352,18 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 				continue;
 			}
 			for(int j = aliens.size() - 1; j>= 0; j--){
-				if(missile.hit(aliens.get(j))){
-					playerMissiles.remove(j);
-					aliens.remove(j);
-					continue;
-				}
-					for(int k = aliens.size() - 1; k>= 0; k--){
-
 				AlienShip alien = aliens.get(j);
+				if(missile.hit(alien)){
+					playerMissiles.remove(i);
+					
+				
 					if(alien instanceof BossAlien){
 						alien.takeDamage(1);
 						if(alien.isDead()){
-							aliens.remove(k);
+							aliens.remove(j);
 						}
-						else{
-						aliens.remove(k);
+					}else{
+						aliens.remove(j);
 						}
 					}
 					
@@ -371,7 +371,8 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 				}
 			}
 			}
-		}
+		
+		
 		public void fireAlienMissile(){  // aihelped me to figure out how to get the aliens toshoot At the player
 			if(aliens.isEmpty()) return;
 			AlienShip shooter = aliens.get((int)(Math.random() * aliens.size()));
@@ -390,7 +391,7 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 				 }
 				if(missile.hit(player)){
 					alienMissiles.remove(i);
-					player.takeDamage(0);
+					player.takeDamage(1);
 					if(player.isDead()){
 						screen = 'L';
 					}
@@ -424,6 +425,12 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 		alienMissiles.clear();
 		count = 0;
 		screen = 'S';
+	}
+	private boolean isPlaying(){
+		return screen == 'G' || screen == 'M' || screen == 'B' || screen == 'O';
+	}
+	private int getWingManX(){
+		return getWidth()- player.getX() - player.getWidth();
 	}
 			
 
@@ -465,6 +472,9 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 		if(key == 144){
 			screen = 'G';
 			aliens = getaliens1();
+		}
+		if(key == 67 && isPlaying()){
+			player.setHealth(Math.min(100, player.getHealth() + 25));
 		}
 	} 	 
 
@@ -518,6 +528,10 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 		if(screen == 'S' || screen == 'L' || screen == 'W') return; // needed help firing the missiles so I asked aiwhat I wasdoing wrong
 		int mx = player.getX() + player.getWidth() / 2 - 5;
 		playerMissiles.add(new ShipMissile(mx, player.getY(), 6, 30, 50, new ImageIcon("shipblaster.png") ));
+		if(player.getHealth() <= 2){
+		int wingmanx = getWingManX() + player.getWidth() / 2 - 5;
+		playerMissiles.add(new ShipMissile(wingmanx, player.getY(), 3, 30, 50, new ImageIcon("shipblaster.png") ));
+	}
 	}
 
 
