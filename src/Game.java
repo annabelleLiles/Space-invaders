@@ -188,6 +188,9 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 					if (aliens.isEmpty()) {
 					screen = 'W';
        				 }
+					  if(player.getHealth() == 0){
+					screen = 'L';	
+					}
 					break;
 					
 				case 'W':
@@ -462,6 +465,7 @@ public ArrayList<AlienShip> getaliens5() {
 				if(missile.hit(player)){
 					alienMissiles.remove(i);
 					player.takeDamage(1);
+					player2.takeDamage(1);
 				}
 				else if(screen == 'T' && missile.hit(player2)){
 					alienMissiles.remove(i);
@@ -543,7 +547,7 @@ public ArrayList<AlienShip> getaliens5() {
 		// TODO Auto-generated method stub
 		
 		key= e.getKeyCode();
-		System.out.println(key);
+		System.out.println("key=" + key + ", screen =" + screen);
 		if(key == 82 && (screen == 'S' || screen == 'L' )){
 			reset();
 		} 
@@ -555,30 +559,29 @@ public ArrayList<AlienShip> getaliens5() {
 		if(key == 67 && isPlaying()){
 			player.setHealth(Math.min(100, player.getHealth() + 25));
 		}if (screen == 'W'){
-			
 			if(key == 84){
-			aliens = getaliens5();
-			playerMissiles.clear();
-			alienMissiles.clear();
-			count = 0;
-			screen = 'T';
-		} else if (key == 82){
-			reset();
-		}
-		}
-		if(key == 54){
-			screen = 'R';
-			if(key == 84){
-				aliens = getaliens5();
-			playerMissiles.clear();
-			alienMissiles.clear();
-			count = 0;
-			screen = 'T';
-				}
-				return;
+				screen = 'R';
+				System.out.println(" Now showing info screen" + screen);
+			} else if (key == 82){
+				reset();
 			}
+			return;
+		}
+		if(screen == 'R' && key == 76){
+		
+				aliens = getaliens5();
+				playerMissiles.clear();
+				alienMissiles.clear();
+				count = 0;
+				screen = 'T';
+				System.out.println(" Now showing extra level screen" + screen);
+			
+return;
+			}
+			
 		
 		
+	
 		if(key == 37){
 			player2.setX(Math.max(0, player2.getX() - 20));
 		}
@@ -655,8 +658,8 @@ public ArrayList<AlienShip> getaliens5() {
 		// TODO Auto-generated method stub
 		////throw new UnsupportedOperationException("Unimplemented method 'mouseReleased'");
 	}
-			}
-		
+			
+}
 		
 		
 		
