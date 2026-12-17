@@ -363,27 +363,37 @@ public class Game  extends JPanel implements Runnable, KeyListener, MouseListene
 				
 			}
 		}
-		public ArrayList<AlienShip> getaliens5() {  // I some how made it so the boss alien and the baby aliens moved in different directions 
-			ArrayList<AlienShip> temp = new ArrayList<>();
-			int speed =1;
-			temp.add(new  BossAlien(600,20,-1,200,200,Bosspic,10));
-			for(int i = 0; i < 4; i++) {
-				int y = 30 + i * 60;
-				temp.add(new AlienShip(500, y, 1, 40, 40, alienPic1,1));
-				temp.add(new AlienShip(550, y, 1, 40, 40, alienPic1,1));
-				temp.add(new AlienShip(810, y, 1, 40, 40, alienPic1,1));
-				temp.add(new AlienShip(860, y, 1, 40, 40, alienPic1,1));
-				}
-				for(int j = 0; j < 6; j++) {
-					temp.add(new AlienShip(600 +j * 40, 240, speed, 40, 40, alienPic2,1));
-				}
-			
-					
-				
+public ArrayList<AlienShip> getaliens5() {
+    ArrayList<AlienShip> temp = new ArrayList<>();
 
-			
-			return temp;
-		}
+    int centerX = 700;
+    int startY = 40;
+    int spacingX = 55;
+    int spacingY = 50;
+
+    // Top row
+    temp.add(new AlienShip(centerX, startY, 1, 40, 40, alienPic1, 1));
+
+    // Second row
+    temp.add(new AlienShip(centerX - spacingX, startY + spacingY, 1, 40, 40, alienPic2, 1));
+    temp.add(new AlienShip(centerX + spacingX, startY + spacingY, 1, 40, 40, alienPic2, 1));
+
+    // Third row
+    temp.add(new AlienShip(centerX - 2 * spacingX, startY + 2 * spacingY, 1, 40, 40, alienPic3, 1));
+    temp.add(new AlienShip(centerX - spacingX, startY + 2 * spacingY, 1, 40, 40, alienPic1, 1));
+    temp.add(new AlienShip(centerX + spacingX, startY + 2 * spacingY, 1, 40, 40, alienPic1, 1));
+    temp.add(new AlienShip(centerX + 2 * spacingX, startY + 2 * spacingY, 1, 40, 40, alienPic3, 1));
+
+    // Bottom row
+    temp.add(new AlienShip(centerX - 3 * spacingX, startY + 3 * spacingY, 1, 40, 40, alienPic2, 1));
+    temp.add(new AlienShip(centerX - 2 * spacingX, startY + 3 * spacingY, 1, 40, 40, alienPic1, 1));
+    temp.add(new AlienShip(centerX - spacingX, startY + 3 * spacingY, 1, 40, 40, alienPic3, 1));
+    temp.add(new AlienShip(centerX + spacingX, startY + 3 * spacingY, 1, 40, 40, alienPic3, 1));
+    temp.add(new AlienShip(centerX + 2 * spacingX, startY + 3 * spacingY, 1, 40, 40, alienPic1, 1));
+    temp.add(new AlienShip(centerX + 3 * spacingX, startY + 3 * spacingY, 1, 40, 40, alienPic2, 1));
+
+    return temp;
+}
 		public void drawaliens4(Graphics g2d){
 			for(AlienShip AlienShip: aliens){
 				g2d.drawImage(AlienShip.getPic().getImage(), AlienShip.getX(), AlienShip.getY(), AlienShip.getWidth(), AlienShip.getHeight(), this);
